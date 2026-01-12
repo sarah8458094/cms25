@@ -1,0 +1,46 @@
+<f:if condition="{data.tx_mask_berichte}">
+    <div class="testimonial-container">
+        <f:for each="{data.tx_mask_berichte}" as="data_item">
+            <div class="holzherz-card">
+
+                <div class="card-image">
+                    <f:for each="{data_item.tx_mask_bild}" as="file" iteration="i">
+                        <f:if condition="{i.isFirst}">
+                            <f:image image="{file}" width="400c" height="400c" alt="{data_item.tx_mask_name}" />
+                        </f:if>
+                    </f:for>
+                </div>
+
+                <div class="card-content">
+                    <blockquote class="quote-text">
+                        <f:if condition="{data_item.tx_mask_zitat}">
+                            „{data_item.tx_mask_zitat -> f:format.stripTags()}“
+                        </f:if>
+
+                        <f:if condition="{data_item.tx_mask_name}">
+                            <br />
+                            <span class="quote-author">— {data_item.tx_mask_name -> f:format.stripTags()}</span>
+                        </f:if>
+                    </blockquote>
+
+                    <div class="card-footer">
+                        <f:if condition="{data_item.tx_mask_beschreibung}">
+                            <div class="project-tag">
+                                {data_item.tx_mask_beschreibung -> f:format.stripTags()}
+                            </div>
+                        </f:if>
+                    </div>
+
+                    <div class="feedback-section">
+                        <span><f:translate key="LLL:EXT:projekt25/Resources/Private/Language/locallang.xlf:hilfreich" /></span>
+                        <div class="feedback-buttons">
+                            <button type="button" class="btn-feedback" data-type="up" data-id="{data_item.uid}">👍</button>
+                            <button type="button" class="btn-feedback" data-type="down" data-id="{data_item.uid}">👎</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </f:for>
+    </div>
+</f:if>

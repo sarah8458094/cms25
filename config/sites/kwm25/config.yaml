@@ -1,0 +1,28 @@
+base: 'http://cms25.s2410456025.student.kwmhgb.at/'
+dependencies:
+  - fhooe/kwm2025
+languages:
+  -
+    title: Deustch
+    enabled: true
+    languageId: 0
+    base: /
+    locale: de_DE
+    navigationTitle: Deutsch
+    flag: at
+    hreflang: de-DE
+    websiteTitle: ''
+  -
+    title: Englisch
+    enabled: true
+    locale: en_US
+    hreflang: en-US
+    base: /en/
+    websiteTitle: ''
+    navigationTitle: Englisch
+    fallbackType: strict
+    fallbacks: ''
+    flag: global
+    languageId: 2
+rootPageId: 1
+websiteTitle: 'KWM 25'

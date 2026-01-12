@@ -1,0 +1,83 @@
+
+<div class="produkt-details">
+
+    <f:for each="{data.tx_mask_bild}" as="file">
+        <div class="produkt-bild">
+            <f:link.typolink
+                parameter="{file.publicUrl}"
+                additionalAttributes="{
+                    class: 'lightbox',
+                    rel: 'gallery-{data.uid}',
+                    data-lightbox-width: '{file.properties.width}',
+                    data-lightbox-height: '{file.properties.height}',
+                    data-lightbox-caption: '{file.description}'
+                }">
+                <f:image image="{file}" width="600" alt="{file.alternative}" />
+            </f:link.typolink>
+        </div>
+    </f:for>
+
+    <div class="inhalt-rechts">
+        <f:if condition="{data.tx_mask_beschreibung}">
+            <div class="oben-text">
+                {data.tx_mask_beschreibung -> f:format.html()}
+            </div>
+        </f:if>
+
+        <f:if condition="{data.tx_mask_button}">
+            <div class="oben-button">
+                <f:link.typolink parameter="{data.tx_mask_button}" class="button">
+                    <f:translate key="LLL:EXT:projekt25/Resources/Private/Language/locallang.xlf:anfrage_senden" />
+                </f:link.typolink>
+            </div>
+        </f:if>
+
+        <f:if condition="{data.tx_mask_btxt}">
+            <div class="oben-btxt">
+                {data.tx_mask_btxt -> f:format.nl2br()}
+            </div>
+        </f:if>
+    </div>
+
+    <f:if condition="{data.tx_mask_produkte}">
+        <ul class="produkte">
+            <f:for each="{data.tx_mask_produkte}" as="data_item">
+                <li class="produkt-item">
+
+                    <f:for each="{data_item.tx_mask_pbild}" as="file">
+                        <div class="produkt-bild">
+                            <f:link.typolink
+                                parameter="{file.publicUrl}"
+                                additionalAttributes="{
+                                    class: 'lightbox',
+                                    rel: 'gallery-{data.uid}',
+                                    data-lightbox-width: '{file.properties.width}',
+                                    data-lightbox-height: '{file.properties.height}',
+                                    data-lightbox-caption: '{file.description}'
+                                }">
+                                <f:image image="{file}" width="400" alt="{file.alternative}" />
+                            </f:link.typolink>
+                        </div>
+                    </f:for>
+
+                    <f:if condition="{data_item.tx_mask_titel}">
+                        <h3>{data_item.tx_mask_titel -> f:format.nl2br()}</h3>
+                    </f:if>
+
+                    <f:if condition="{data_item.tx_mask_beschreibung}">
+                        <div class="produkt-beschreibung">
+                            {data_item.tx_mask_beschreibung -> f:format.html()}
+                        </div>
+                    </f:if>
+
+                    <f:if condition="{data_item.tx_mask_preis}">
+                        <span class="preis">
+                            {data_item.tx_mask_preis -> f:format.number(decimals: '2', decimalSeparator: ',', thousandsSeparator: '.')} €
+                        </span>
+                    </f:if>
+                </li>
+            </f:for>
+        </ul>
+    </f:if>
+
+</div>
