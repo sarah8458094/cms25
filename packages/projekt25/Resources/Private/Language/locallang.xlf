@@ -55,6 +55,12 @@
              </trans-unit>
 
 
+              <trans-unit id="element.radiobutton-1.properties.elementDescription">
+                  <source>I would like a telephone consultation.</source>
+              </trans-unit>
+
+
+
              <trans-unit id="element.multiselect-1.options.Holzprodukte.label">
                  <source>Buy wood products</source>
              </trans-unit>
@@ -70,15 +76,9 @@
                 <trans-unit id="element.summarypage-1.renderingOptions.previousButtonLabel">
                     <source>Back</source>
                 </trans-unit>
-                <trans-unit id="element.summarypage-1.renderingOptions.nextButtonLabel">
-                    <source>Submit</source>
-                </trans-unit>
 
-                <trans-unit id="element.summarypage-1.renderingOptions.submitButtonLabel">
-                    <source>Submit</source>
-                </trans-unit>
 
-                <trans-unit id="element.projektContactForm.properties.submitButtonLabel">
+                <trans-unit id="projektContactForm.element.summarypage-1.renderingOptions.submitButtonLabel">
                     <source>Submit</source>
                 </trans-unit>
 

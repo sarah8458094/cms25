@@ -1,5 +1,4 @@
 renderingOptions:
-  submitButtonLabel: Absenden
   translation:
     translationFile: 'EXT:projekt25/Resources/Private/Language/locallang.xlf'
 type: Form
@@ -9,7 +8,7 @@ prototypeName: standard
 finishers:
   -
     options:
-      #message: 'LLL:EXT:projekt25/Resources/Private/Language/locallang.xlf:finisher.confirmation.message'
+      #message: ''
       contentElementUid: ''
     identifier: Confirmation
   -
@@ -21,11 +20,9 @@ finishers:
       senderName: HolzHerz
       addHtmlPart: true
       attachUploads: true
-      title: ''
       translation:
         language: default
     identifier: EmailToSender
-    defaultValue: '{email-1}'
   -
     options:
       subject: 'Nachricht von HolzHerz'
@@ -37,60 +34,43 @@ finishers:
       attachUploads: true
       translation:
         language: default
-      title: ''
     identifier: EmailToReceiver
-    defaultValue: ''
 renderables:
   -
-    renderingOptions:
-      previousButtonLabel: ''
-      #nextButtonLabel:
     type: Page
     identifier: page-1
-    # label: Kontaktdaten
+    #label:
     renderables:
       -
         type: GridRow
         identifier: gridrow-1
-        # label: 'Grid: Row'
         renderables:
           -
-            defaultValue: ''
             type: Text
             identifier: text-1
-            # label: Vorname
+            label: Vorname
             properties:
               fluidAdditionalAttributes:
                 placeholder: Jane
                 required: required
-              # validationErrorMessages:
-              #  -
-              #    code: 1221560910
-              #    message: 'Bitte Vorname angeben'
             validators:
               -
                 identifier: NotEmpty
           -
-            defaultValue: ''
             type: Text
             identifier: text-2
-            # label: Nachname
+            label: Nachname
             properties:
               fluidAdditionalAttributes:
                 required: required
                 placeholder: Smitherton
-              # validationErrorMessages:
-              #  -
-              #    code: 1221560910
-              #    message: 'Bitte Nachname angeben'
             validators:
               -
                 identifier: NotEmpty
       -
-        defaultValue: ''
         type: Email
         identifier: email-1
-        # label: 'Email address'
+        label: E-Mail
         properties:
           fluidAdditionalAttributes:
             placeholder: email@jane.net
@@ -101,18 +81,16 @@ renderables:
           -
             identifier: NotEmpty
       -
-        defaultValue: ''
         type: Telephone
         identifier: telephone-1
-        # label: Telefonnummer
+        label: Telefonnummer
         properties:
           fluidAdditionalAttributes:
             placeholder: '+430000000'
       -
-        defaultValue: ''
         type: Textarea
         identifier: textarea-1
-        # label: 'Nachricht an mich'
+        label: Nachricht
         properties:
           fluidAdditionalAttributes:
             placeholder: '....'
@@ -128,22 +106,18 @@ renderables:
               maximum: '4000'
             identifier: StringLength
   -
-    renderingOptions:
-      #previousButtonLabel:
-      #nextButtonLabel:
     type: Page
     identifier: page-2
-    # label: Wünsche
+    #label:
     renderables:
       -
+        type: FileUpload
+        identifier: fileupload-1
+        label: Dokument
         properties:
           saveToFileMount: '1:/user_upload/'
           allowedMimeTypes:
             - application/pdf
-          # elementDescription: 'Hier kannst du deine Vorstellungen oder Ideen mit mir teilen'
-        type: FileUpload
-        identifier: fileupload-1
-        # label: Dokument
         validators:
           -
             options:
@@ -151,14 +125,19 @@ renderables:
               maximum: 10M
             identifier: FileSize
       -
-
+        type: RadioButton
+        identifier: radiobutton-1
+        #label:
+        defaultValue: Nein
         properties:
+          elementDescription: 'Ich wünsche eine telefonische Beratung zu meinem Projekt.'
           options:
             Ja: '✓'
             Nein: '🗙'
-        #label: 'Ich wünsche eine telefonische Beratung zu meinem Projekt.'
-        defaultValue: Nein
       -
+        type: MultiSelect
+        identifier: multiselect-1
+        label: Interesse
         properties:
           options:
             Workshops: 'Workshops'
@@ -166,17 +145,10 @@ renderables:
             Holzprodukte: 'Holzprodukte kaufen'
           fluidAdditionalAttributes:
             required: required
-
-        type: MultiSelect
-        identifier: multiselect-1
-        # label: Interesse
         validators:
           -
             identifier: NotEmpty
   -
-    renderingOptions:
-      #previousButtonLabel:
-      #nextButtonLabel:
     type: SummaryPage
     identifier: summarypage-1
-    # label: 'Summary step'
+    #label: 
