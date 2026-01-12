@@ -1,0 +1,63 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:n="http://typo3.org/ns/GeorgRinger/News/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:layout name="General" />
+<f:section name="content">
+
+    <f:if condition="{news}">
+        <f:then>
+            <div class="news-list-view" id="news-container-{contentObjectData.uid}">
+                <f:if condition="{settings.hidePagination}">
+                    <f:then>
+                        <f:if condition="{settings.templateLayout}=1">
+                            <f:then>
+                                <div class="row">
+                                    <f:comment>f:for: Schleife geht alle vorhandenen News-Beiträge durch</f:comment>
+                                    <f:comment>f:render: Für jede News in der Liste wird einmal die Datei Item.html geladen.</f:comment>
+                                    <f:for each="{news}" as="newsItem" iteration="iterator">
+                                        <f:render partial="List/myStyleItem" arguments="{newsItem: newsItem,settings:settings,iterator:iterator}" />
+                                    </f:for>
+                                </div>
+                            </f:then>
+                            <f:else>
+                                <ul class="list-group mb-3">
+                                    <f:for each="{news}" as="newsItem" iteration="iterator">
+                                        <f:render partial="List/Item" arguments="{newsItem: newsItem,settings:settings,iterator:iterator}" />
+                                    </f:for>
+                                </ul>
+                            </f:else>
+                        </f:if>
+                    </f:then>
+                    <f:else>
+
+                        <f:if condition="{settings.templateLayout}=1">
+                            <f:then>
+                                <div class="row row-gap-3">
+                                    <f:for each="{pagination.paginator.paginatedItems}" as="newsItem" iteration="iterator">
+                                        <f:render partial="List/myStyleItem" arguments="{newsItem: newsItem,settings:settings,iterator:iterator}" />
+                                    </f:for>
+                                </div>
+                            </f:then>
+                            <f:else>
+                                <ul class="list-group mb-3">
+                                    <f:for each="{pagination.paginator.paginatedItems}" as="newsItem" iteration="iterator">
+                                        <f:render partial="List/Item" arguments="{newsItem: newsItem,settings:settings,iterator:iterator}" />
+                                    </f:for>
+                                </ul>
+                            </f:else>
+                        </f:if>
+                        <f:if condition="{settings.list.paginate.insertBelow}">
+                            <f:render partial="List/Pagination" arguments="{pagination: pagination.pagination, paginator: pagination.paginator}" />
+                        </f:if>
+                    </f:else>
+                </f:if>
+            </div>
+        </f:then>
+        <f:else>
+            <div class="alert ">
+                <f:translate key="list_nonewsfound" />
+            </div>
+        </f:else>
+    </f:if>
+</f:section>
+</html>

@@ -1,0 +1,55 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:bk2k="http://typo3.org/ns/BK2K/BootstrapPackage/ViewHelpers" data-namespace-typo3-fluid="true">
+
+<f:variable name="headerClass">bp-page-header navbar navbar-mainnavigation navbar-{theme.navigation.style}</f:variable>
+<f:variable name="headerClass">{headerClass}{f:if(condition: logo.normal, then:' navbar-has-image')}</f:variable>
+<f:variable name="headerClass">{headerClass}{f:if(condition: theme.navigation.type, else:' navbar-top', then:' navbar-{theme.navigation.type} navbar-fixed-{theme.navigation.type}')}</f:variable>
+<header id="page-header" class="{headerClass}">
+    <f:variable name="menuCount" value="{mainnavigation -> f:count()}" />
+
+    <div class="container container-mainnavigation">
+
+        <!-- NAV LEFT (erste 3 Menüpunkte) -->
+        <div class="nav-left">
+            <nav class="nav-left-inner">
+                <f:for each="{mainnavigation}" as="menuItem" iteration="iterator">
+                    <f:if condition="{iterator.index} < 3">
+                        <f:link.typolink parameter="{menuItem.link}">
+                            {menuItem.title}
+                        </f:link.typolink>
+                    </f:if>
+                </f:for>
+            </nav>
+        </div>
+
+        <!-- LOGO CENTER -->
+        <div class="logo-center">
+            <f:render partial="Header/Logo" arguments="{_all}" />
+        </div>
+
+        <!-- NAV RIGHT (letzte 2 Menüpunkte) -->
+        <div class="nav-right">
+            <nav class="nav-right-inner">
+                <f:for each="{mainnavigation}" as="menuItem" iteration="iterator">
+                    <f:if condition="{iterator.index} >= {menuCount - 2}">
+                        <f:link.typolink parameter="{menuItem.link}">
+                            {menuItem.title}
+                        </f:link.typolink>
+                    </f:if>
+                </f:for>
+            </nav>
+        </div>
+
+        <!-- TOGGLE BUTTON für mobile Ansicht -->
+        <f:comment>
+            <f:render partial="Header/Toggle" arguments="{_all}" />
+        </f:comment>
+
+         <!-- Sprache in den Header -->
+        <f:render partial="Navigation/Language" arguments="{_all}" />
+
+    </div>
+
+
+</header>
+
+</html>

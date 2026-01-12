@@ -6,6 +6,9 @@
             <authorEmail>s2410456025@fhooe.at</authorEmail>
         </header>
         <body>
+            <trans-unit id="search">
+                <source>Search</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

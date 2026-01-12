@@ -6,6 +6,87 @@
             <authorEmail>s2410456025@fhooe.at</authorEmail>
         </header>
         <body>
+            <trans-unit id="anfrage_senden">
+                <source>Send request</source>
+            </trans-unit>
+
+            <trans-unit id="days">
+                <source>Days</source>
+            </trans-unit>
+            <trans-unit id="hours">
+                <source>Hours</source>
+            </trans-unit>
+            <trans-unit id="minutes">
+                <source>Minutes</source>
+            </trans-unit>
+            <trans-unit id="seconds">
+                <source>Seconds</source>
+            </trans-unit>
+            <trans-unit id="hilfreich">
+                 <source>Was that helpful?</source>
+            </trans-unit>
+
+
+
+             <trans-unit id="element.text-1.properties.label">
+                 <source>First Name</source>
+             </trans-unit>
+             <trans-unit id="element.text-2.properties.label">
+                 <source>Last Name</source>
+             </trans-unit>
+             <trans-unit id="element.email-1.properties.label">
+                 <source>Email address</source>
+             </trans-unit>
+             <trans-unit id="element.telephone-1.properties.label">
+                 <source>Phone Number</source>
+             </trans-unit>
+             <trans-unit id="element.textarea-1.properties.label">
+                 <source>Message to me</source>
+             </trans-unit>
+             <trans-unit id="element.fileupload-1.properties.label">
+                 <source>Document</source>
+             </trans-unit>
+             <trans-unit id="element.multiselect-1.properties.label">
+                 <source>Interests</source>
+             </trans-unit>
+
+             <trans-unit id="element.radiobutton-1.properties.label">
+                 <source>I would like a telephone consultation.</source>
+             </trans-unit>
+
+
+             <trans-unit id="element.multiselect-1.options.Holzprodukte.label">
+                 <source>Buy wood products</source>
+             </trans-unit>
+            <trans-unit id="element.page-1.renderingOptions.nextButtonLabel">
+                    <source>Next</source>
+                </trans-unit>
+                <trans-unit id="element.page-2.renderingOptions.nextButtonLabel">
+                    <source>Next</source>
+                </trans-unit>
+                <trans-unit id="element.page-2.renderingOptions.previousButtonLabel">
+                    <source>Back</source>
+                </trans-unit>
+                <trans-unit id="element.summarypage-1.renderingOptions.previousButtonLabel">
+                    <source>Back</source>
+                </trans-unit>
+                <trans-unit id="element.summarypage-1.renderingOptions.nextButtonLabel">
+                    <source>Submit</source>
+                </trans-unit>
+
+                <trans-unit id="element.summarypage-1.renderingOptions.submitButtonLabel">
+                    <source>Submit</source>
+                </trans-unit>
+
+                <trans-unit id="element.projektContactForm.properties.submitButtonLabel">
+                    <source>Submit</source>
+                </trans-unit>
+
+
+                <trans-unit id="projektContactForm.finisher.Confirmation.message">
+                    <source>Thank you for your message!</source>
+                </trans-unit>
+
         </body>
     </file>
 </xliff>

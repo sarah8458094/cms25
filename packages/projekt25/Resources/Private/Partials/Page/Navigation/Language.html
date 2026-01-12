@@ -1,0 +1,29 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:if condition="{languagenavigation}">
+    <ul id="language_menu" class="language-menu">
+        <f:comment> //  'iteration="i"', um zu wissen, wann der Strich '|' kommen muss </f:comment>
+        <f:for each="{languagenavigation}" as="item" iteration="i">
+            <li class="{f:if(condition: item.active, then: 'active')} {f:if(condition: item.available, else: 'inactive')}">
+
+                <f:if condition="{item.available}">
+                    <f:then>
+                        <a href="{item.link}" hreflang="{item.hreflang}" title="{item.title}">
+                            <f:comment> // nur das Kürzel angezeigt </f:comment>
+                            <span>{f:if(condition: '{item.navigationTitle} == Englisch', then: 'EN', else: 'DE')}</span>
+                        </a>
+                    </f:then>
+                    <f:else>
+                        <span>{f:if(condition: '{item.navigationTitle} == Englisch', then: 'EN', else: 'DE')}</span>
+                    </f:else>
+                </f:if>
+            </li>
+
+            <f:comment> // Wenn es NICHT das letzte Element ist, schreibe den Strich </f:comment>
+            <f:if condition="{i.isLast} == 0">
+                <li class="separator">|</li>
+            </f:if>
+
+        </f:for>
+    </ul>
+</f:if>
+</html>

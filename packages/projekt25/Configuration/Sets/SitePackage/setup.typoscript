@@ -1,6 +1,23 @@
+@import 'EXT:mask/Configuration/TypoScript/setup.typoscript'
+@import 'EXT:news/Configuration/TypoScript/setup.typoscript'
+@import 'EXT:news/Configuration/TypoScript/Styles/Twb5/setup.typoscript'
+@import 'EXT:countdown_element/Configuration/TypoScript/setup.typoscript'
+
+plugin.tx_form.settings.yamlConfigurations.100 = EXT:projekt25/Configuration/Form/Setup.yaml
+module.tx_form.settings.yamlConfigurations.100 = EXT:projekt25/Configuration/Form/Setup.yaml
+
+# Bootstrap Package Lightbox-Logik starten
+plugin.tx_bootstrappackage.settings.lightbox.enable = 1
+
+
 page {
     includeCSS {
         theme = EXT:projekt25/Resources/Public/Scss/Theme/theme.scss
+        produktDetails = EXT:projekt25/Resources/Public/Scss/Theme/produktDetails.scss
+
+        # Bindet das CSS für die Optik ein (Pfeile, X, Hintergrund)
+        page.includeCSS.photoswipe = EXT:bootstrap_package/Resources/Public/Css/dist/photoswipe.min.css
+
     }
 
     includeJSLibs {
@@ -17,5 +34,8 @@ page {
 
     includeJSFooter {
         projekt25_scripts = EXT:projekt25/Resources/Public/JavaScript/main.js
+        # Bindet das JavaScript für die Funktion ein
+        page.includeJSFooter.photoswipe = EXT:bootstrap_package/Resources/Public/JavaScript/Dist/photoswipe.min.js
     }
 }
+
